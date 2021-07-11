@@ -1,17 +1,17 @@
-## 门限签名使用方法
-### 导入 package
+## How to use threshold signature
+### Import package
 ```
 go get github.com/everFinance/goar
 go get github.com/everFinance/ttcrsa
 ```
-### 生成门限签名秘钥对
+### Generate threshold signature secret key pairs
 ```
 import "github.com/everFinance/goar
 
 func main() {
-	// 生成的秘钥长度，生产环境上的rsa 秘钥长度一般为 4096
-	bitSize := 1024 
-	// l 为签名者数量，k 为门限阈值，
+	// Secret key length
+	bitSize := 4096 
+	// l is number of signatories，k is the threshold value
 	l := 5
 	k := 3
 	
@@ -21,9 +21,9 @@ func main() {
 	}
 }
 ```
-- keyShares 为5个门限秘钥对的私钥分片，通常需要通过加密分发给对应的签名者
-- keyMeta 为门限秘钥对的公钥信息
-### 分布式签名
+- keyShares is private key partitioning for 5 gated secret key pairs
+- keyMeta is public key information for the gated secret key pair
+### Distributed Signature
 ```
 import "github.com/everFinance/goar"
 
@@ -35,10 +35,10 @@ func main() {
     signer04 := keyShares[3]
     signer05 := keyShares[4]
     
-    // 创建签名实例
+    // Creating signature instances
     ts := goar.NewTcSign(keyMeta, data)
     
-    // signer 分别签名
+    // sign
     signedData01, err := ts.ThresholdSign(signer01)
     signedData02, err := ts.ThresholdSign(signer02)
     signedData03, err := ts.ThresholdSign(signer03)
@@ -46,7 +46,7 @@ func main() {
     signedData05, err := ts.ThresholdSign(signer05)
 }
 ```
-### 组装签名
+### Assembled Signature
 ```
 import "github.com/everFinance/ttcrsa"
 
@@ -61,7 +61,7 @@ func main() {
    signature, err := ts.AssembleSigShares(signedShares)
 }
 ```
-signature 为门限秘钥对 data 的签名。
+The signature of the data for the threshold secret key.
 
 
 
