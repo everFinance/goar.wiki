@@ -1,5 +1,5 @@
 ## ANS-102: Bundled Data -JSON Serialization
-
+#### NOTE: goar 已经把 ANS-102 实现升级成 ANS-104
 #### 摘要
 捆绑数据 <bunlded data> 是通过固定格式的形式把多个 data transaction 序列化到顶层 transaction 的 data 中，然后发送到链上。
 
